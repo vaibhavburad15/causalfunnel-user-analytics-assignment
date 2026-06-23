@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northstar Outfitters Demo</title>
+    <style>
+      :root {
+        color: #18202d;
+        background: #f6f8f9;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 72px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 56px;
+      }
+
+      .brand {
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+        gap: 28px;
+        align-items: center;
+        min-height: 360px;
+        padding: 44px 0;
+        border-top: 1px solid #dce3ea;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 680px;
+        font-size: clamp(2.2rem, 6vw, 4.4rem);
+        line-height: 0.98;
+      }
+
+      .hero p {
+        max-width: 580px;
+        margin-top: 18px;
+        color: #556170;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .showcase {
+        min-height: 300px;
+        border: 1px solid #d7e0e8;
+        border-radius: 8px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.74)),
+          url("data:image/svg+xml,%3Csvg width='720' height='520' viewBox='0 0 720 520' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='720' height='520' fill='%23dbe7e6'/%3E%3Cpath d='M92 384 222 168l112 152 88-102 206 166H92Z' fill='%2385a7a3'/%3E%3Ccircle cx='528' cy='124' r='62' fill='%23d78956'/%3E%3Cpath d='M252 382h228l-26 74H278l-26-74Z' fill='%2318202d'/%3E%3Cpath d='M305 144h118l48 238H258l47-238Z' fill='%23f7faf9'/%3E%3Cpath d='M333 144c4 32 18 52 31 52s27-20 31-52' fill='none' stroke='%2318202d' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E")
+            center / cover;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 20px 0 16px;
+      }
+
+      .section-heading p {
+        color: #556170;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .product {
+        overflow: hidden;
+        background: white;
+        border: 1px solid #dce3ea;
+        border-radius: 8px;
+      }
+
+      .product-visual {
+        aspect-ratio: 4 / 3;
+        background: #dfe9e7;
+      }
+
+      .product:nth-child(2) .product-visual {
+        background: #e9ddd1;
+      }
+
+      .product:nth-child(3) .product-visual {
+        background: #dfe3ef;
+      }
+
+      .product-body {
+        display: grid;
+        gap: 10px;
+        padding: 16px;
+      }
+
+      button,
+      a.cta {
+        display: inline-block;
+        min-height: 40px;
+        background: #18202d;
+        color: white;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: none;
+        text-decoration: none;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        line-height: 40px;
+      }
+
+      button.secondary,
+      a.secondary {
+        color: #18202d;
+        background: #e8eef2;
+      }
+
+      .spacer {
+        display: grid;
+        place-items: center;
+        min-height: 520px;
+        margin-top: 24px;
+        border: 1px dashed #b8c5d0;
+        border-radius: 8px;
+        color: #556170;
+        background: #ffffff;
+      }
+
+      @media (max-width: 760px) {
+        .hero,
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav,
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      window.CF_ANALYTICS_API =
+        window.location.port === '5173' ? 'http://localhost:4000/api/events' : window.location.origin + '/api/events';
+    </script>
+    <script src="./tracker.js" defer></script>
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">Northstar Outfitters</div>
+        <div class="nav-actions">
+          <button class="secondary">Search</button>
+          <button>Cart</button>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <h1>Trail gear for fast weekend escapes</h1>
+          <p>Weather-ready layers, compact packs, and everyday essentials selected for short trips and changing plans.</p>
+          <div class="hero-actions">
+            <button>Shop New Arrivals</button>
+            <a href="#products" class="cta secondary">Browse Products</a>
+          </div>
+        </div>
+        <div class="showcase" aria-hidden="true"></div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <h2>Featured Gear</h2>
+          <p>Low-friction products for high-intent clicks.</p>
+        </div>
+        <button class="secondary">Filter</button>
+      </div>
+
+      <section id="products" class="product-grid">
+        <article class="product">
+          <div class="product-visual"></div>
+          <div class="product-body">
+            <h2>Packable Shell</h2>
+            <p>Water-resistant coverage that disappears into a side pocket.</p>
+            <button>Add to Cart</button>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-visual"></div>
+          <div class="product-body">
+            <h2>Approach Runner</h2>
+            <p>A stable outsole for city sidewalks and rocky starts.</p>
+            <button>View Details</button>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-visual"></div>
+          <div class="product-body">
+            <h2>Transit Organizer</h2>
+            <p>Modular storage for chargers, documents, and small tools.</p>
+            <button>Save for Later</button>
+          </div>
+        </article>
+      </section>
+
+      <div class="spacer">More collection content</div>
+    </div>
+  </body>
+</html>
